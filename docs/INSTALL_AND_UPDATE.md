@@ -4,7 +4,7 @@
 
 In ReadDock's Sources screen, enter:
 
-- index URL: `https://raw.githubusercontent.com/meiconjun/ReadDock-plugins/main/repository.json`
+- index URL: `https://raw.githubusercontent.com/meiconjun/ReadDock-plugins/repo/repository.json`
 - key id: `readdock-plugins-2026`
 - RSA public-key Base64: copy the single-line value from [`keys/mycomic-release-public.b64`](../keys/mycomic-release-public.b64)
 

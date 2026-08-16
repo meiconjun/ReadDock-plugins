@@ -7,6 +7,8 @@
 !keys/*.pem
 
 # Generated local checks and OS/editor files.
+/dist/
+/repository.json
 .pytest_cache/
 __pycache__/
 .DS_Store

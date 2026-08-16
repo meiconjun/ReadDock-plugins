@@ -2,13 +2,17 @@ name: External plugin validation
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
 
 jobs:
-  validate:
+  validate-source:
     runs-on: ubuntu-latest
     steps:
       - name: Check plugin repository
@@ -35,24 +39,18 @@ jobs:
       - name: Build ReadDock plugin CLI
         run: gradle -p readdock :plugin-cli:installDist
 
-      - name: Validate and test unsigned source package
+      - name: Validate and test source package
         run: |
           CLI="$GITHUB_WORKSPACE/readdock/plugin-cli/build/install/readdock-source/bin/readdock-source"
           "$CLI" validate plugins/mycomic
           "$CLI" test plugins/mycomic
 
-      - name: Validate and test signed release package
-        run: |
-          CLI="$GITHUB_WORKSPACE/readdock/plugin-cli/build/install/readdock-source/bin/readdock-source"
-          "$CLI" validate dist/com.readdock.mycomic-0.1.0.json --require-signature --public-key keys/mycomic-release-public.pem --key-id readdock-plugins-2026
-          "$CLI" test dist/com.readdock.mycomic-0.1.0.json --require-signature --public-key keys/mycomic-release-public.pem --key-id readdock-plugins-2026
-
-      - name: Verify index, signature, SHA-256, and repository hygiene
-        run: python scripts/verify_artifacts.py
+      - name: Verify source layout and hygiene
+        run: python scripts/verify_artifacts.py --source-only
 
       - name: Reject secrets and local paths
         run: |
-          if rg -n --hidden --glob '!*.pem' 'BEGIN (RSA )?PRIVATE KEY|Set-Cookie:|Cookie=|ghp_|github_pat_|Authorization:[[:space:]]*Bearer|[A-Za-z]:\\Users\\|/Users/|/home/' plugins keys dist docs README.md CHANGELOG.md LICENSE repository.json; then
+          if rg -n --hidden --glob '!*.pem' 'BEGIN (RSA )?PRIVATE KEY|Set-Cookie:|Cookie=|ghp_|github_pat_|Authorization:[[:space:]]*Bearer|[A-Za-z]:\\Users\\|/Users/|/home/' plugins keys docs README.md CHANGELOG.md LICENSE; then
             echo 'Sensitive material detected'
             exit 1
           fi

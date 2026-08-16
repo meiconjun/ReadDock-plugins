@@ -8,12 +8,18 @@ on:
 permissions:
   contents: write
 
+env:
+  MYCOMIC_VERSION: '0.1.0'
+  PLUGIN_KEY_ID: readdock-plugins-2026
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - name: Check plugin repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check ReadDock protocol implementation
         uses: actions/checkout@v4
@@ -33,24 +39,58 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build and validate release package
+      - name: Materialize release key in runner temp
+        env:
+          PLUGIN_PRIVATE_KEY: ${{ secrets.READDOCK_PLUGIN_PRIVATE_KEY_PEM }}
         run: |
+          test -n "$PLUGIN_PRIVATE_KEY"
+          umask 077
+          printf '%s\n' "$PLUGIN_PRIVATE_KEY" > "$RUNNER_TEMP/mycomic-release-private.pem"
+
+      - name: Build and sign release package and index
+        run: |
+          mkdir -p dist
           gradle -p readdock :plugin-cli:installDist
           CLI="$GITHUB_WORKSPACE/readdock/plugin-cli/build/install/readdock-source/bin/readdock-source"
-          "$CLI" validate plugins/mycomic
-          "$CLI" test plugins/mycomic
-          "$CLI" validate dist/com.readdock.mycomic-0.1.0.json --require-signature --public-key keys/mycomic-release-public.pem --key-id readdock-plugins-2026
-          "$CLI" test dist/com.readdock.mycomic-0.1.0.json --require-signature --public-key keys/mycomic-release-public.pem --key-id readdock-plugins-2026
-          python scripts/verify_artifacts.py
+          PACKAGE="dist/com.readdock.mycomic-${MYCOMIC_VERSION}.json"
+          "$CLI" package plugins/mycomic "$PACKAGE" --private-key "$RUNNER_TEMP/mycomic-release-private.pem" --key-id "$PLUGIN_KEY_ID"
+          python scripts/build_repository_index.py \
+            --package "$PACKAGE" \
+            --manifest plugins/mycomic/manifest.json \
+            --output repository.json \
+            --private-key "$RUNNER_TEMP/mycomic-release-private.pem" \
+            --key-id "$PLUGIN_KEY_ID" \
+            --download-url "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/$(basename "$PACKAGE")"
+
+      - name: Validate signed release material
+        run: |
+          CLI="$GITHUB_WORKSPACE/readdock/plugin-cli/build/install/readdock-source/bin/readdock-source"
+          PACKAGE="dist/com.readdock.mycomic-${MYCOMIC_VERSION}.json"
+          "$CLI" validate "$PACKAGE" --require-signature --public-key keys/mycomic-release-public.pem --key-id "$PLUGIN_KEY_ID"
+          "$CLI" test "$PACKAGE" --fixture-dir plugins/mycomic/fixtures --require-signature --public-key keys/mycomic-release-public.pem --key-id "$PLUGIN_KEY_ID"
+          python scripts/verify_artifacts.py \
+            --package "$PACKAGE" \
+            --package-sig "dist/com.readdock.mycomic-${MYCOMIC_VERSION}.sig.json" \
+            --package-sha "dist/com.readdock.mycomic-${MYCOMIC_VERSION}.sha256" \
+            --index repository.json \
+            --manifest plugins/mycomic/manifest.json \
+            --public-key keys/mycomic-release-public.pem \
+            --key-id "$PLUGIN_KEY_ID"
+
+      - name: Update generated repo branch
+        run: |
+          git fetch origin repo
+          git worktree add "$RUNNER_TEMP/readdock-repo" origin/repo
+          MYCOMIC_VERSION="$MYCOMIC_VERSION" bash scripts/update_repo_branch.sh "$RUNNER_TEMP/readdock-repo"
 
       - name: Upload signed package and release metadata
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           files: |
-            dist/com.readdock.mycomic-0.1.0.json
-            dist/com.readdock.mycomic-0.1.0.sig.json
-            dist/com.readdock.mycomic-0.1.0.sha256
+            dist/com.readdock.mycomic-${{ env.MYCOMIC_VERSION }}.json
+            dist/com.readdock.mycomic-${{ env.MYCOMIC_VERSION }}.sig.json
+            dist/com.readdock.mycomic-${{ env.MYCOMIC_VERSION }}.sha256
             plugins/mycomic/manifest.json
             repository.json
             keys/mycomic-release-public.pem
