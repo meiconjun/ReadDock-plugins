@@ -1,9 +1,0 @@
-{
-  "contentAuthorization": "project-owned synthetic fixture for offline CI",
-  "expected": {
-    "searchResults": 1,
-    "title": "合成星海",
-    "chapters": 1,
-    "pages": 2
-  }
-}
