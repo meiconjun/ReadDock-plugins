@@ -1,0 +1,57 @@
+name: Publish MYCOMIC release
+
+on:
+  push:
+    tags:
+      - 'mycomic-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check plugin repository
+        uses: actions/checkout@v4
+
+      - name: Check ReadDock protocol implementation
+        uses: actions/checkout@v4
+        with:
+          repository: meiconjun/ReadDock
+          ref: d4586ba
+          path: readdock
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build and validate release package
+        run: |
+          gradle -p readdock :plugin-cli:installDist
+          CLI="$GITHUB_WORKSPACE/readdock/plugin-cli/build/install/readdock-source/bin/readdock-source"
+          "$CLI" validate plugins/mycomic
+          "$CLI" test plugins/mycomic
+          "$CLI" validate dist/com.readdock.mycomic-0.1.0.json --require-signature --public-key keys/mycomic-release-public.pem --key-id readdock-plugins-2026
+          "$CLI" test dist/com.readdock.mycomic-0.1.0.json --require-signature --public-key keys/mycomic-release-public.pem --key-id readdock-plugins-2026
+          python scripts/verify_artifacts.py
+
+      - name: Upload signed package and release metadata
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/com.readdock.mycomic-0.1.0.json
+            dist/com.readdock.mycomic-0.1.0.sig.json
+            dist/com.readdock.mycomic-0.1.0.sha256
+            plugins/mycomic/manifest.json
+            repository.json
+            keys/mycomic-release-public.pem
+            keys/mycomic-release-public.b64

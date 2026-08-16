@@ -1,0 +1,16 @@
+{
+  "id": "com.readdock.mycomic",
+  "name": "MYCOMIC",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "baseUrl": "https://mycomic.com",
+  "domains": ["mycomic.com", "biccam.com"],
+  "capabilities": ["search", "detail", "chapters", "pages"],
+  "permissions": ["network", "user_session"],
+  "rateLimit": {
+    "requestsPerMinute": 6,
+    "concurrency": 1
+  },
+  "requiresUserInteraction": true,
+  "license": "MIT"
+}
