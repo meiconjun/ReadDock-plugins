@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 - 2026-08-22
+
+- Prefer server-rendered `/chapters/{id}` links for large detail pages.
+- Keep the `x-data` chapter payload as a compatibility fallback.
+- Increase the bounded JavaScript instruction budget to support large chapter lists.
+
 ## 0.1.1 - 2026-08-22
 
 - Updated search to use the current `/comics?q=...` route.
