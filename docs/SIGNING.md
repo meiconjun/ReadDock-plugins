@@ -10,4 +10,4 @@ The repository uses the ReadDock v1 signing format:
 
 The private key is generated outside this repository and is never copied into Git. For automated releases, store the PEM text in the repository Actions secret `READDOCK_PLUGIN_PRIVATE_KEY_PEM`; the workflow writes it only to the runner's temporary directory. Only the public key, public-key Base64 form, signed package, detached signature metadata, and SHA-256 value are published.
 
-The release workflow is the source of truth for generation and validation. It pins the ReadDock CLI build to commit `d4586ba`, signs the package and index, runs `validate` and offline `test`, checks both signatures, checks the index and hash, updates the generated `repo` branch, and scans tracked material for private keys, cookies, credentials, and local paths.
+The release workflow is the source of truth for generation and validation. It pins the ReadDock CLI build to a reviewed ReadDock commit, signs the package and index, runs `validate` and offline `test`, checks both signatures, checks the index and hash, updates the generated `repo` branch, and scans tracked material for private keys, cookies, credentials, and local paths.

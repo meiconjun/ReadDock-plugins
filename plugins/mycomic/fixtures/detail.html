@@ -4,8 +4,11 @@
       <div data-flux-heading>合成星海</div>
       <img class="object-cover" src="https://biccam.com/covers/synthetic-sky.jpg" alt="合成星海">
     </div>
-    <div class="author">合成作者</div>
-    <p class="description">项目自有的合成详情，不代表真实站点内容。</p>
+    <div><label>原創作者:</label> 合成作者</div>
+    <div x-data="{ show: false }">
+      <div x-show="! show">项目自有的合成详情，不代表真实站点内容。</div>
+      <div x-show="show">项目自有的合成完整详情。</div>
+    </div>
   </section>
   <section class="mt-8 mb-12">
     <div x-data='{"chapters":[{"id":9001,"title":"第一话：出发"}]}'></div>

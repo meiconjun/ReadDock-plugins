@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: meiconjun/ReadDock
-          ref: d4586ba4cb78357319fb91fd3d1da79849707bad
+          ref: 6b208beafaecf330a46cc62020f328f3974e8973
           path: readdock
 
       - name: Set up Java
