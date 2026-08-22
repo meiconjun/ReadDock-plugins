@@ -88,8 +88,17 @@ def verify_hygiene(root: Path) -> None:
         re.compile(r"Authorization\s*:\s*Bearer", re.IGNORECASE),
         re.compile(r"(?:[A-Za-z]:\\Users\\|/Users/|/home/|H:\\comicfree)", re.IGNORECASE),
     ]
+    generated_directories = {
+        ".git",
+        ".gradle",
+        "build",
+        "node_modules",
+        "out",
+        "readdock",
+        "target",
+    }
     for path in root.rglob("*"):
-        if not path.is_file() or ".git" in path.parts:
+        if not path.is_file() or generated_directories.intersection(path.parts):
             continue
         if path == Path(__file__) or ".github" in path.parts:
             continue
