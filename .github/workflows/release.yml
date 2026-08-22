@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  MYCOMIC_VERSION: '0.1.0'
+  MYCOMIC_VERSION: '0.1.1'
   PLUGIN_KEY_ID: readdock-plugins-2026
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: meiconjun/ReadDock
-          ref: d4586ba4cb78357319fb91fd3d1da79849707bad
+          ref: 6b208beafaecf330a46cc62020f328f3974e8973
           path: readdock
 
       - name: Set up Java
