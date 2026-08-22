@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 - 2026-08-22
+
+- Merge server-rendered chapter links with all supported `x-data` chapter arrays.
+- Parse nested chapter arrays without stopping at the first bracket or volume.
+- Keep offline fixtures covering chapters that are present only in the structured payload.
+
 ## 0.1.2 - 2026-08-22
 
 - Prefer server-rendered `/chapters/{id}` links for large detail pages.

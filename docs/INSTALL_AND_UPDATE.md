@@ -14,7 +14,7 @@ The index and package are signed with the same independent release key. ReadDock
 
 Refresh the repository, review the displayed permissions and domains, and install the MYCOMIC update. The package declares `network` and `user_session`, permits only `mycomic.com` and `biccam.com` (including their subdomains), and uses a 6 requests/minute, one-request concurrency policy.
 
-The initial package version was `0.1.0`; the current package is `0.1.2`. Updates use the version in the signed repository index. Do not replace an installed package with a file from an untrusted mirror.
+The initial package version was `0.1.0`; the current package is `0.1.3`. Updates use the version in the signed repository index. Do not replace an installed package with a file from an untrusted mirror.
 
 ## Human interaction and recovery
 
