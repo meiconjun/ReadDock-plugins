@@ -70,7 +70,7 @@ def verify_envelope(path: Path, public_key: Path, key_id: str, label: str) -> tu
 
 def verify_manifest(manifest: dict) -> None:
     assert manifest["id"] == "com.readdock.mycomic"
-    assert manifest["version"] == "0.1.1"
+    assert manifest["version"] == "0.1.2"
     assert manifest["apiVersion"] == 1
     assert manifest["baseUrl"] == "https://mycomic.com"
     assert set(manifest["domains"]) == {"mycomic.com", "biccam.com"}
@@ -159,9 +159,9 @@ def main() -> None:
         verify_source(args.root)
         return
 
-    args.package = args.package or args.root / "dist" / "com.readdock.mycomic-0.1.1.json"
-    args.package_sig = args.package_sig or args.root / "dist" / "com.readdock.mycomic-0.1.1.sig.json"
-    args.package_sha = args.package_sha or args.root / "dist" / "com.readdock.mycomic-0.1.1.sha256"
+    args.package = args.package or args.root / "dist" / "com.readdock.mycomic-0.1.2.json"
+    args.package_sig = args.package_sig or args.root / "dist" / "com.readdock.mycomic-0.1.2.sig.json"
+    args.package_sha = args.package_sha or args.root / "dist" / "com.readdock.mycomic-0.1.2.sha256"
     args.manifest = args.manifest or args.root / "plugins" / "mycomic" / "manifest.json"
     args.index = args.index or args.root / "repository.json"
     args.public_key = args.public_key or args.root / "keys" / "mycomic-release-public.pem"
