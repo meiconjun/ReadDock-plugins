@@ -1,9 +1,9 @@
 {
   "formatVersion": 1,
-  "payload": "{\n  \"schemaVersion\": 1,\n  \"repositoryId\": \"meiconjun.readdock.plugins\",\n  \"plugins\": [\n    {\n      \"id\": \"com.readdock.mycomic\",\n      \"name\": \"MYCOMIC\",\n      \"version\": \"0.1.0\",\n      \"downloadUrl\": \"https://github.com/meiconjun/ReadDock-plugins/releases/download/mycomic-v0.1.0/com.readdock.mycomic-0.1.0.json\",\n      \"sha256\": \"2330ce765ca0c96bd613a1715428af219a6687718fc16b09c991abfe5c4f082b\",\n      \"description\": \"MYCOMIC external source plugin; manual interaction may be required by the site.\"\n    }\n  ]\n}\n",
+  "payload": "{\n  \"schemaVersion\": 1,\n  \"repositoryId\": \"meiconjun.readdock.plugins\",\n  \"plugins\": [\n    {\n      \"id\": \"com.readdock.mycomic\",\n      \"name\": \"MYCOMIC\",\n      \"version\": \"0.1.1\",\n      \"downloadUrl\": \"https://github.com/meiconjun/ReadDock-plugins/releases/download/mycomic-v0.1.1/com.readdock.mycomic-0.1.1.json\",\n      \"sha256\": \"e9b7580c8fbdf53062c77a2c3d1b228568df2f40e30a1b41244f4236b25e3f32\",\n      \"description\": \"MYCOMIC external source plugin; manual interaction may be required by the site.\"\n    }\n  ]\n}\n",
   "signature": {
     "algorithm": "SHA256withRSA",
     "keyId": "readdock-plugins-2026",
-    "value": "JUwuTM2pyDCh13A7svzubYZ6rQr8Jja5LSh7GNoxAI7miMldlsrZLD2ew1jkVvdNrxJWCMN46LCYKiMoxOv6Mw2f+ladbJCHKwC0PELl4o2mBa1LN7t9u9qWn67Il7SSqvc7lYXg57dL9NBH9TIZIJtZbDOvkupBAWGjlR1g2rmfo1m4HguM0xZgtfAjTdjbspUQY5w5F8fCK93YQGd2bWAVeMIvSiPWh9jSQCUzfSK39Kvd+nh8d+vK9qNrfMsFlM0bA/8b0YA4MpU1pHAn5jqgBEkTMZ0bvganJO3JG4qIw1eJHjA68O5e6v/dGQoOYmlPtUhrlqe4phutlAanjg=="
+    "value": "bR2UlUW1ZrEFfC3Njw+vCZcKqQ1HFegdvQfmHJmA5SbZh1w5jSHWaEjEhUz82tLwPjKzvpcZWfZenTjj07H9SaWyVP4RUrL3E5sSDvXXUsNRwvrCk2pr4Zh/1RuOY4+ovXrkpwlGrNmUMQzWJAuAAqiY8CLmf6HZuwmwEpwu4AsPEBvTyUzW/UbE83hc10qR42Z0bIaDsTpGG5CP/I3TfO5+JutFi9+jyZKdEqFF7oF9Tn27NxF0JakF2V6oywXYFpWnceffQfWlEOq5vEG1Egnrz0mTUgXB2lSRvWjK3eD7/XhQuhzHZDRtCXMU36DX8SivyJpuwOPz7V8XCzkPfA=="
   }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 - 2026-08-22
+
+- Updated search to use the current `/comics?q=...` route.
+- Updated chapter links to the current `/chapters/{id}` route.
+- Matched the current detail description structure and filtered search cards to comic results.
+- Refreshed offline fixtures to cover the current route and selector contract.
+
 ## 0.1.0 - 2026-08-16
 
 - Initial signed MYCOMIC external plugin package.
