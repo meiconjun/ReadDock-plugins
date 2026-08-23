@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 - 2026-08-23
+
+- Scope the detail description to MYCOMIC JSON-LD or the current comic's `md:w-4/5` description container.
+- Parse numeric chapter labels such as `第380话` so newest-first pages do not display reversed chapter numbers.
+- Extend the offline fixture with unrelated long text and descending chapter order.
+
 ## 0.1.4 - 2026-08-23
 
 - Restrict detail-page chapter extraction to the current comic's `div.mt-8.mb-12 > div[x-data]` groups.
