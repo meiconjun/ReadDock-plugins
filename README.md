@@ -4,7 +4,7 @@ This repository publishes signed external data-source packages for [ReadDock](ht
 
 ## MYCOMIC
 
-The current package is `com.readdock.mycomic` version `0.1.3`. It uses the ReadDock v1 JSON plugin protocol and provides search, comic details, chapters, and page parsing for the public MYCOMIC web entry point.
+The current package is `com.readdock.mycomic` version `0.1.4`. It uses the ReadDock v1 JSON plugin protocol and provides search, comic details, chapters, and page parsing for the public MYCOMIC web entry point.
 
 Repository index:
 
