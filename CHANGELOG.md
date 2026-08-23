@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 - 2026-08-23
+
+- Restrict detail-page chapter extraction to the current comic's `div.mt-8.mb-12 > div[x-data]` groups.
+- Ignore recommendation sections and fail with a recoverable error when the expected chapter container is absent.
+- Add an offline fixture proving chapters from recommended comics are not imported.
+
 ## 0.1.3 - 2026-08-22
 
 - Merge server-rendered chapter links with all supported `x-data` chapter arrays.
