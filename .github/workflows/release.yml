@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  MYCOMIC_VERSION: '0.1.3'
+  MYCOMIC_VERSION: '0.1.4'
   PLUGIN_KEY_ID: readdock-plugins-2026
 
 jobs:

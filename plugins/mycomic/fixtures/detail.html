@@ -10,8 +10,13 @@
       <div x-show="show">项目自有的合成完整详情。</div>
     </div>
   </section>
-  <section class="mt-8 mb-12">
+  <div class="mt-8 mb-12">
     <div x-data='{"chapters":[{"id":9001,"title":"第一话：出发"},{"id":9002,"title":"第二话：继续"},{"id":9003,"title":"第三话：远方"}]}'><a href="/chapters/9001">第一话：出发</a><a href="/chapters/9002">第二话：继续</a></div>
     <div x-data='{"chapterList":[{"id":9004,"name":"第四话：抵达"}]}'></div>
+  </div>
+  <section class="recommendations">
+    <h2>推荐给你</h2>
+    <a href="/chapters/990001">推荐漫画的第一话</a>
+    <div x-data='{"chapters":[{"id":990002,"title":"推荐漫画的第二话"}]}'></div>
   </section>
 </main>
