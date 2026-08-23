@@ -5,18 +5,19 @@
       <img class="object-cover" src="https://biccam.com/covers/synthetic-sky.jpg" alt="合成星海">
     </div>
     <div><label>原創作者:</label> 合成作者</div>
-    <div x-data="{ show: false }">
-      <div x-show="! show">项目自有的合成详情，不代表真实站点内容。</div>
-      <div x-show="show">项目自有的合成完整详情。</div>
+    <div class="md:w-4/5">
+      <div x-show="! show">当前漫画的简短合成简介。</div>
+      <div x-show="show">当前漫画的合成完整简介。</div>
     </div>
+    <div class="prose">推荐区域的长文本不属于当前漫画，不能被当作详情描述。</div>
   </section>
   <div class="mt-8 mb-12">
-    <div x-data='{"chapters":[{"id":9001,"title":"第一话：出发"},{"id":9002,"title":"第二话：继续"},{"id":9003,"title":"第三话：远方"}]}'><a href="/chapters/9001">第一话：出发</a><a href="/chapters/9002">第二话：继续</a></div>
-    <div x-data='{"chapterList":[{"id":9004,"name":"第四话：抵达"}]}'></div>
+    <div x-data='{"chapters":[{"id":9003,"title":"第03话：远方"},{"id":9002,"title":"第02话：继续"},{"id":9001,"title":"第01话：出发"}]}'><a href="/chapters/9003">第03话：远方</a><a href="/chapters/9002">第02话：继续</a><a href="/chapters/9001">第01话：出发</a></div>
+    <div x-data='{"chapterList":[{"id":9004,"name":"第04话：抵达"}]}'></div>
   </div>
   <section class="recommendations">
     <h2>推荐给你</h2>
-    <a href="/chapters/990001">推荐漫画的第一话</a>
-    <div x-data='{"chapters":[{"id":990002,"title":"推荐漫画的第二话"}]}'></div>
+    <a href="/chapters/990001">推荐漫画的第99话</a>
+    <div x-data='{"chapters":[{"id":990002,"title":"推荐漫画的第100话"}]}'></div>
   </section>
 </main>
